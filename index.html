@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinayak | Design, Product & Growth</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #020604;
+            --card-bg: #07100b;
+            --accent-green: #00e676;
+            --accent-glow: rgba(0, 230, 118, 0.12);
+            --text-main: #ffffff;
+            --text-muted: #8fa098;
+            --border-color: #112219;
+        }
+
+        /* --- High-End Creative Animations --- */
+        @keyframes customFadeIn {
+            from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes floatingGlow {
+            0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.6; }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(180deg); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); opacity: 0.6; }
+        }
+
+        @keyframes microFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: var(--border-color); }
+            50% { border-color: rgba(0, 230, 118, 0.3); }
+            100% { border-color: var(--border-color); }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .portfolio-container {
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* --- Premium Navigation --- */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-bottom: 90px;
+            flex-wrap: wrap;
+            animation: customFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-btn:hover {
+            border-color: var(--accent-green);
+            background-color: rgba(0, 230, 118, 0.03);
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn i { color: var(--accent-green); }
+
+        /* --- Ultra Creative Hero Section --- */
+        .creative-hero {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 100px;
+            position: relative;
+            animation: customFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (max-width: 850px) {
+            .creative-hero { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+        }
+
+        .hero-statement {
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 230, 118, 0.06);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .hero-statement h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffffff 40%, #52665c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 600px) { .hero-statement h1 { font-size: 2.8rem; } }
+
+        .hero-statement p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 520px;
+        }
+
+        /* Interactive Showcase Canvas (Right Side of Hero) */
+        .hero-canvas {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 450px;
+        }
+
+        .canvas-blur-core {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            animation: floatingGlow 10s linear infinite;
+            pointer-events: none;
+        }
+
+        .interactive-artpiece {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 320px;
+            animation: microFloat 6s ease-in-out infinite;
+        }
+
+        /* Glassmorphic Card Frame mimicking image_d78a07.png character display container */
+        .artpiece-frame {
+            background: linear-gradient(135deg, rgba(11, 23, 17, 0.6) 0%, rgba(4, 10, 7, 0.8) 100%);
+            border: 1px solid rgba(18, 36, 28, 0.8);
+            border-radius: 28px;
+            padding: 16px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+        }
+
+        .artpiece-frame img {
+            width: 100%;
+            border-radius: 20px;
+            display: block;
+            filter: grayscale(10%) contrast(105%);
+        }
+
+        .canvas-tag-floating {
+            position: absolute;
+            background: rgba(7, 16, 11, 0.85);
+            border: 1px solid var(--accent-green);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            z-index: 4;
+        }
+
+        .tag-top-left { top: 30px; left: -10px; transform: rotate(-6deg); }
+        .tag-bottom-right { bottom: 50px; right: -10px; transform: rotate(4deg); }
+
+        /* --- Section Configurations --- */
+        .section-layout {
+            border-top: 1px solid var(--border-color);
+            padding-top: 60px;
+            margin-bottom: 90px;
+            animation: customFadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .section-layout h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 35px;
+            text-transform: lowercase;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-layout h3::after {
+            content: '';
+            height: 1px;
+            background: var(--border-color);
+            flex-grow: 1;
+        }
+
+        /* --- T-Shaped Versatility Capabilities Grid --- */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) { .capabilities-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .capabilities-grid { grid-template-columns: 1fr; } }
+
+        .capability-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-card:hover {
+            border-color: rgba(0, 230, 118, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: transparent;
+            transition: background 0.3s;
+        }
+
+        .capability-card:hover::before { background: var(--accent-green); }
+
+        .cap-icon {
+            font-size: 1.6rem;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .capability-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .capability-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* --- Strategy & Ecosystem Experience Timeline --- */
+        .experience-matrix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 850px) { .experience-matrix { grid-template-columns: 1fr; } }
+
+        .matrix-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            animation: borderPulse 8s infinite ease-in-out;
+        }
+
+        .matrix-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .matrix-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; }
+        .matrix-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* --- Live Published Portfolios / Platforms --- */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 700px) { .showcase-grid { grid-template-columns: 1fr; } }
+
+        .showcase-link {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .showcase-link:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-4px);
+        }
+
+        .showcase-viewport {
+            height: 220px;
+            background: #0d1a13;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .showcase-link:hover .showcase-viewport { color: var(--text-main); }
+
+        .showcase-meta { padding: 25px; }
+        .showcase-meta h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .showcase-meta h4 i { font-size: 0.85rem; color: var(--text-muted); transition: transform 0.3s; }
+        .showcase-link:hover .showcase-meta h4 i { color: var(--accent-green); transform: translate(2px, -2px); }
+        .showcase-meta p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+
+        /* --- Core Tech Matrix Row --- */
+        .stack-row {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-bottom: 90px;
+            opacity: 0.5;
+        }
+        .stack-tag { font-weight: 600; font-size: 1rem; color: var(--text-muted); cursor: default; transition: color 0.2s; }
+        .stack-tag:hover { color: var(--accent-green); }
+
+        /* --- Footer Interface --- */
+        .footer-terminal { text-align: center; padding-top: 20px; }
+        .footer-terminal p { font-size: 1.1rem; margin-bottom: 25px; font-weight: 500; }
+        
+        .dock-bar {
+            display: inline-flex;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            padding: 12px 30px;
+            gap: 25px;
+        }
+
+        .dock-item { color: var(--text-muted); font-size: 1.3rem; text-decoration: none; transition: all 0.3s ease; }
+        .dock-item:hover { color: var(--accent-green); transform: scale(1.25) translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-container">
+        
+        <!-- Navigation Bar -->
+        <header class="top-nav">
+            <a href="#capabilities" class="nav-btn"><i class="fa-solid fa-layer-group"></i> Capabilities</a>
+            <a href="#experience" class="nav-btn"><i class="fa-solid fa-briefcase"></i> Experience</a>
+            <a href="#published" class="nav-btn"><i class="fa-solid fa-globe"></i> Published Platforms</a>
+            <a href="experience.html" class="nav-btn"><i class="fa-solid fa-file-lines"></i> Experience Page</a>
+        </header>
+
+        <!-- Asymmetrical Creative Hero Canvas -->
+        <section class="creative-hero">
+            <div class="hero-statement">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-bolt"></i> Design &middot; Product &middot; Growth
+                </div>
+                <h1>Building high-converting digital interfaces.</h1>
+                <p>I am a multi-disciplinary designer and growth marketer specializing in converting complex problems into seamless UI systems, leading development workflows, and managing high-performance cross-functional teams.</p>
+                <a href="mailto:your-email@gmail.com" class="nav-btn"><i class="fa-solid fa-envelope"></i> Initiate Collaboration</a>
+            </div>
+            
+            <div class="hero-canvas">
+                <div class="canvas-blur-core"></div>
+                <div class="canvas-tag-floating tag-top-left">User Experience</div>
+                <div class="canvas-tag-floating tag-bottom-right">Growth Engine</div>
+                <div class="interactive-artpiece">
+                    <div class="artpiece-frame">
+                        <!-- Referencing structural avatar setup from image_d78a07.png layout layout blueprint -->
+                        <img src="https://via.placeholder.com/320x380/07100b/ffffff?text=Visual+Showcase" alt="image_d78a07.png character frame placement">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Matrix Row -->
+        <div class="stack-row">
+            <span class="stack-tag">UI/UX</span>
+            <span class="stack-tag">Figma</span>
+            <span class="stack-tag">Web Development</span>
+            <span class="stack-tag">Product Management</span>
+            <span class="stack-tag">Growth Strategy</span>
+            <span class="stack-tag">Team Leadership</span>
+        </div>
+
+        <!-- Cross-Functional Capabilities Matrix -->
+        <section id="capabilities" class="section-layout">
+            <h3>capabilities</h3>
+            <div class="capabilities-grid">
+                
+                <!-- Fit for Design Role -->
+                <div class="capability-card">
+                    <div class="cap-icon"><i class="fa-solid fa-bezier-curve"></i></div>
+                    <h4>UI/UX & Identity Design</h4>
+                    <p>Creating user-centric interface layouts, interactive prototypes, and minimalist aesthetic design systems built meticulously around conversions and human behavior metrics.</p>
+                </div>
+
+                <!-- Fit for Web Dev / Implementation -->
+                <div class="capability-card">
+                    <div class="cap-icon"><i class="fa-solid fa-code"></i></div>
+                    <h4>Website Development</h4>
+                    <p>Bridging the gap between design pixels and clean, responsive code. Translating high-end visual wireframes into crisp, production-ready web platforms.</p>
+                </div>
+
+                <!-- Fit for Marketing / Product Management Role -->
+                <div class="capability-card">
+                    <div class="cap-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <h4>Product Marketing & Management</h4>
+                    <p>Executing user lifecycle strategies, data-backed conversion experiments, content ecosystems, and product roadmap alignments to translate designs into scalable brand value.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dynamic Ecosystem Experience -->
+        <section id="experience" class="section-layout">
+            <h3>experience</h3>
+            <div class="experience-matrix">
+                
+                <!-- Saute Digital -->
+                <div class="matrix-item">
+                    <div class="matrix-badge">Founding Team & Design Lead</div>
+                    <div class="matrix-title">Saute Digital</div>
+                    <div class="matrix-desc">Shaped early visual architecture, orchestrated interface production, and scaled strategic positioning to drive user engagement models from zero to traction.</div>
+                </div>
+
+                <!-- Rescue Routes -->
+                <div class="matrix-item">
+                    <div class="matrix-badge">Marketing Lead & Team Lead</div>
+                    <div class="matrix-title">Rescue Routes</div>
+                    <div class="matrix-desc">Directed end-to-end creative campaigns, coordinated team sprints across content channels, and enhanced digital collateral architectures for social impact outreach.</div>
+                </div>
+
+                <!-- Chaileela -->
+                <div class="matrix-item">
+                    <div class="matrix-badge">Marketing Intern</div>
+                    <div class="matrix-title">Chaileela</div>
+                    <div class="matrix-desc">Analyzed performance marketing trends, generated user growth frameworks, and collaborated closely with core operations to synchronize brand messaging milestones.</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Live Published Platforms -->
+        <section id="published" class="section-layout">
+            <h3>published work</h3>
+            <div class="showcase-grid">
+                
+                <!-- Suchitam Link Frame -->
+                <a href="https://your-published-link.com" target="_blank" class="showcase-link">
+                    <div class="showcase-viewport">
+                        <span>[ View Live Suchitam Platform ]</span>
+                    </div>
+                    <div class="showcase-meta">
+                        <h4>Suchitam Web Ecosystem <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
+                        <p>A high-end web presence combining luxury typography, modern animation primitives, and custom layouts tailored to immersive culinary storytelling.</p>
+                    </div>
+                </a>
+
+                <!-- Alternative Platform Frame -->
+                <a href="#" class="showcase-link">
+                    <div class="showcase-viewport">
+                        <span>[ View Live Interactive Platform ]</span>
+                    </div>
+                    <div class="showcase-meta">
+                        <h4>Creative Growth Hub <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
+                        <p>A fast, performant production framework featuring micro-interactions and dark-mode optimization layers targeted to dynamic user engagement.</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Dock Control Footer -->
+        <footer class="footer-terminal">
+            <p>Connect</p>
+            <div class="dock-bar">
+                <a href="mailto:your-email@gmail.com" class="dock-item" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
+                <a href="#" class="dock-item" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="dock-item" title="Behance"><i class="fa-brands fa-behance"></i></a>
+                <a href="#" class="dock-item" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="dock-item" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="dock-item" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
