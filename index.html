@@ -328,59 +328,341 @@
         .matrix-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 12px; }
         .matrix-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
 
+/* --- Micro-Space Skills Component --- */
+/* --- High-Density Split Screen Skills System --- */
+.split-skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    align-items: center;
+}
+
+/* Left Stack Navigation Setup */
+.skills-nav-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skill-nav-item {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+/* Tiny Accent Glow Indicator Marks */
+.nav-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.skill-nav-item:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.skill-nav-item.active {
+    color: var(--accent-green);
+    background: rgba(0, 230, 118, 0.04);
+}
+
+.skill-nav-item.active .nav-indicator {
+    background: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+}
+
+/* Right Display Panel Box Architecture */
+.skills-display-canvas {
+    background: #020604;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 24px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+/* Decorative Mini Top Bar Dots */
+.canvas-header {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    display: flex;
+    gap: 6px;
+}
+
+.canvas-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.canvas-description {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* --- Responsive Layout Switches --- */
+@media (max-width: 768px) {
+    .split-skills-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 16px;
+    }
+    .skills-display-canvas {
+        min-height: auto;
+        padding-top: 28px;
+    }
+}
+
+
+/* --- Ultra-Compact Low Profile Experience Board --- */
+.compact-exp-board {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Horizontal Tab Strip Layout */
+.exp-tabs-row {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Hide scrollbars for crisp design execution */
+}
+.exp-tabs-row::-webkit-scrollbar { display: none; }
+
+/* Interactive Minimalist Switch Buttons */
+.exp-tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exp-tab-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.exp-tab-btn.active {
+    color: var(--accent-green);
+    background: rgba(0, 230, 118, 0.05);
+    border-color: rgba(0, 230, 118, 0.15);
+}
+
+/* Display Control Window & Animations */
+.exp-panels-window {
+    position: relative;
+    min-height: 130px; /* Limits excessive jumping inside layouts */
+}
+
+.exp-panel {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.exp-panel.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Internal Card Metric Headings Row */
+.panel-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.p-role {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+}
+
+.p-timeline {
+    font-size: 0.82rem;
+    color: var(--accent-green);
+    font-family: monospace;
+    background: rgba(0, 230, 118, 0.04);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* Hyper-Compact Core Description Items */
+.compact-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.compact-bullets li {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    position: relative;
+    padding-left: 14px;
+}
+
+.compact-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: bold;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .panel-meta-bar { flex-direction: column; align-items: flex-start; }
+    .compact-exp-board { padding: 16px; }
+}
+
+
         /* --- Live Published Portfolios / Platforms --- */
-        .showcase-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
 
-        @media (max-width: 700px) { .showcase-grid { grid-template-columns: 1fr; } }
 
-        .showcase-link {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            overflow: hidden;
-            text-decoration: none;
-            color: inherit;
-            display: block;
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        /* --- Live Published Portfolios / Platforms Grid --- */
+.showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
 
-        .showcase-link:hover {
-            border-color: var(--accent-green);
-            transform: translateY(-4px);
-        }
+/* Responsive breakdowns for the layout grid */
+@media (max-width: 950px) { 
+    .showcase-grid { grid-template-columns: repeat(2, 1fr); } 
+}
+@media (max-width: 650px) { 
+    .showcase-grid { grid-template-columns: 1fr; } 
+}
 
-        .showcase-viewport {
-            height: 220px;
-            background: #0d1a13;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid var(--border-color);
-            position: relative;
-        }
+/* Individual Card Structural Base & Glassmorphic Details */
+.showcase-link {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-        .showcase-link:hover .showcase-viewport { color: var(--text-main); }
+/* Card Hover Animations */
+.showcase-link:hover {
+    border-color: var(--accent-green);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
 
-        .showcase-meta { padding: 25px; }
-        .showcase-meta h4 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* Card Image Window / Viewport Container */
+.showcase-viewport {
+    height: 180px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
 
-        .showcase-meta h4 i { font-size: 0.85rem; color: var(--text-muted); transition: transform 0.3s; }
-        .showcase-link:hover .showcase-meta h4 i { color: var(--accent-green); transform: translate(2px, -2px); }
-        .showcase-meta p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; }
+/* Inner Image Micro-interactions */
+.showcase-viewport img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-link:hover .showcase-viewport img {
+    transform: scale(1.08);
+}
+
+/* Project Text / Typography Architecture */
+.showcase-meta { 
+    padding: 20px; 
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between;
+}
+
+.showcase-meta h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-main);
+}
+
+/* Floating External Link Icon Styling */
+.showcase-meta h4 i { 
+    font-size: 0.85rem; 
+    color: var(--text-muted); 
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+.showcase-link:hover .showcase-meta h4 i { 
+    color: var(--accent-green); 
+    transform: translate(2px, -2px); 
+}
+
+.showcase-meta p { 
+    color: var(--text-muted); 
+    font-size: 0.85rem; 
+    line-height: 1.5; 
+}
 
         /* --- Core Tech Matrix Row --- */
         .stack-row {
@@ -418,9 +700,8 @@
         <!-- Navigation Bar -->
         <header class="top-nav">
             <a href="#capabilities" class="nav-btn"><i class="fa-solid fa-layer-group"></i> Capabilities</a>
-            <a href="#experience" class="nav-btn"><i class="fa-solid fa-briefcase"></i> Experience</a>
             <a href="#published" class="nav-btn"><i class="fa-solid fa-globe"></i> Published Platforms</a>
-            <a href="experience.html" class="nav-btn"><i class="fa-solid fa-file-lines"></i> Experience Page</a>
+            <a href="experience.html" class="nav-btn"><i class="fa-solid fa-file-lines"></i> Experience</a>
         </header>
 
         <!-- Asymmetrical Creative Hero Canvas -->
@@ -431,7 +712,7 @@
                 </div>
                 <h1>Building high-converting digital interfaces.</h1>
                 <p>I am a multi-disciplinary designer and growth marketer specializing in converting complex problems into seamless UI systems, leading development workflows, and managing high-performance cross-functional teams.</p>
-                <a href="mailto:your-email@gmail.com" class="nav-btn"><i class="fa-solid fa-envelope"></i> Initiate Collaboration</a>
+                <a href="mailto:awasthivinayak111@gmail.com" class="nav-btn"><i class="fa-solid fa-envelope"></i> Initiate Collaboration</a>
             </div>
             
             <div class="hero-canvas">
@@ -441,7 +722,7 @@
                 <div class="interactive-artpiece">
                     <div class="artpiece-frame">
                         <!-- Referencing structural avatar setup from image_d78a07.png layout layout blueprint -->
-                        <img src="https://via.placeholder.com/320x380/07100b/ffffff?text=Visual+Showcase" alt="image_d78a07.png character frame placement">
+                        <img src="image/WhatsApp Image 2026-06-01 at 22.14.07 (1).jpeg" alt="image_d78a07.png character frame placement">
                     </div>
                 </div>
             </div>
@@ -486,79 +767,222 @@
             </div>
         </section>
 
-        <!-- Dynamic Ecosystem Experience -->
-        <section id="experience" class="section-layout">
-            <h3>experience</h3>
-            <div class="experience-matrix">
-                
-                <!-- Saute Digital -->
-                <div class="matrix-item">
-                    <div class="matrix-badge">Founding Team & Design Lead</div>
-                    <div class="matrix-title">Saute Digital</div>
-                    <div class="matrix-desc">Shaped early visual architecture, orchestrated interface production, and scaled strategic positioning to drive user engagement models from zero to traction.</div>
-                </div>
+        
+<!-- Ultra-Compact Dashboard Experience Interface -->
+<section id="experience" class="section-layout">
+    <h3>experience</h3>
+    
+    <div class="compact-exp-board">
+        <!-- Horizontal Selector Tab Matrix -->
+        <div class="exp-tabs-row">
+            <button class="exp-tab-btn active" onclick="switchTab(event, 'saute')">
+                 Saute Digital
+            </button>
+            <button class="exp-tab-btn" onclick="switchTab(event, 'rescue')">
+                Chaileela
+            </button>
+            <button class="exp-tab-btn" onclick="switchTab(event, 'chaileela')">
+                Rescue Routes
+            </button>
+        </div>
 
-                <!-- Rescue Routes -->
-                <div class="matrix-item">
-                    <div class="matrix-badge">Marketing Lead & Team Lead</div>
-                    <div class="matrix-title">Rescue Routes</div>
-                    <div class="matrix-desc">Directed end-to-end creative campaigns, coordinated team sprints across content channels, and enhanced digital collateral architectures for social impact outreach.</div>
+        <!-- Dynamic Context Panels Window -->
+        <div class="exp-panels-window">
+            
+            <!-- Panel 01: Saute Digital -->
+            <div id="saute" class="exp-panel active">
+                <div class="panel-meta-bar">
+                    <span class="p-role">CEO & Growth Strategist</span>
+                    <span class="p-timeline">Sept 2025 - Present</span>
                 </div>
-
-                <!-- Chaileela -->
-                <div class="matrix-item">
-                    <div class="matrix-badge">Marketing Intern</div>
-                    <div class="matrix-title">Chaileela</div>
-                    <div class="matrix-desc">Analyzed performance marketing trends, generated user growth frameworks, and collaborated closely with core operations to synchronize brand messaging milestones.</div>
-                </div>
-
+                <ul class="compact-bullets">
+                    <li>Architected full-funnel digital growth strategies for brand portfolios, optimizing customer acquisition.</li>
+                    <li>Led creative direction translating complex client briefs into premium visual identities.</li>
+                    <li>Managed cross-functional account workflows and launch campaigns to scale client retention.</li>
+                </ul>
             </div>
-        </section>
 
-        <!-- Live Published Platforms -->
+
+
+            
+            <!-- Panel 02: Chaileela -->
+            <div id="chaileela" class="exp-panel">
+                <div class="panel-meta-bar">
+                    <span class="p-role">Marketing & Design Intern</span>
+                    <span class="p-timeline">Jan 2026 - Present</span>
+                </div>
+                <ul class="compact-bullets">
+                    <li>Orchestrated content strategies and cross-functional executions for major event production pipelines.</li>
+                    <li>Designed premium minimalist assets and promotional collateral assets to elevate brand perception.</li>
+                    <li>Tracked and analyzed active social key metric KPIs using data points to iterate on conversion parameters.</li>
+                </ul>
+            </div>
+
+
+            <!-- Panel 03: Rescue Routes NGO -->
+            <div id="rescue" class="exp-panel">
+                <div class="panel-meta-bar">
+                    <span class="p-role">Marketing Team Lead - Bhopal</span>
+                    <span class="p-timeline">Nov 2025 - Present</span>
+                </div>
+                <ul class="compact-bullets">
+                    <li>Spearheaded growth marketing framework systems, steering volunteer groups to accelerate donor engagement.</li>
+                    <li>Produced high-converting promotional assets and fundraising pitch decks with clear calls-to-action.</li>
+                    <li>Authored persuasive multi-channel content engagement models optimizing core message positioning.</li>
+                </ul>
+            </div>
+
+            
+
+        </div>
+    </div>
+</section>
+
+<!-- Compressed High-Density Skills System -->
+<!-- High-End 2-Column Compact Skills Deck -->
+<section class="section" id="skills">
+    <div class="section-head">
+        <h3>skills</h3>
+    </div>
+    
+    <div class="split-skills-container">
+        <!-- Left Side: Clean Navigation Stack -->
+        <div class="skills-nav-stack">
+            <button class="skill-nav-item active" onmouseover="showSkill(this, 'product')">
+                <span class="nav-indicator"></span>Product & UX Strategy
+            </button>
+            <button class="skill-nav-item" onmouseover="showSkill(this, 'brand')">
+                <span class="nav-indicator"></span>Brand & Visual Design
+            </button>
+            <button class="skill-nav-item" onmouseover="showSkill(this, 'growth')">
+                <span class="nav-indicator"></span>Growth & Campaign Execution
+            </button>
+            <button class="skill-nav-item" onmouseover="showSkill(this, 'dev')">
+                <span class="nav-indicator"></span>Web Dev Collaboration
+            </button>
+            <button class="skill-nav-item" onmouseover="showSkill(this, 'alignment')">
+                <span class="nav-indicator"></span>Stakeholder Alignment
+            </button>
+        </div>
+
+        <!-- Right Side: Dedicated Text Canvas Frame -->
+        <div class="skills-display-canvas">
+            <div class="canvas-header">
+                <span class="canvas-dot"></span>
+                <span class="canvas-dot"></span>
+                <span class="canvas-dot"></span>
+            </div>
+            <p id="skill-desc" class="canvas-description">
+                Leading product decision-making and user experience work that connects business goals with strong design outcomes.
+            </p>
+        </div>
+    </div>
+</section>
+
+        <!-- Live Published Platforms & Projects -->
         <section id="published" class="section-layout">
-            <h3>published work</h3>
+            <h3>featured projects</h3>
             <div class="showcase-grid">
                 
-                <!-- Suchitam Link Frame -->
-                <a href="https://your-published-link.com" target="_blank" class="showcase-link">
+                <!-- Rescue Routes -->
+                <a href="https://Rescueroutes.org" target="_blank" class="showcase-link">
                     <div class="showcase-viewport">
-                        <span>[ View Live Suchitam Platform ]</span>
+                        <img src="image/Screenshot 2026-06-01 213852.png" alt="Rescue Routes Ecosystem Preview">
                     </div>
                     <div class="showcase-meta">
-                        <h4>Suchitam Web Ecosystem <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
-                        <p>A high-end web presence combining luxury typography, modern animation primitives, and custom layouts tailored to immersive culinary storytelling.</p>
+                        <h4>Rescue Routes Platform <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
+                        <p>End-to-end transformation of an animal welfare ecosystem. Built custom UI kits, components, and streamlined donation user flows in Figma.</p>
                     </div>
                 </a>
 
-                <!-- Alternative Platform Frame -->
-                <a href="#" class="showcase-link">
+                <!-- Ketu Design Studio -->
+                <a href="https://Ketudesignstudio.in" target="_blank" class="showcase-link">
                     <div class="showcase-viewport">
-                        <span>[ View Live Interactive Platform ]</span>
+                        <img src="image/Screenshot 2026-06-01 213538.png" alt="Ketu Design Studio Preview">
                     </div>
                     <div class="showcase-meta">
-                        <h4>Creative Growth Hub <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
-                        <p>A fast, performant production framework featuring micro-interactions and dark-mode optimization layers targeted to dynamic user engagement.</p>
+                        <h4>Ketu Design Studio <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
+                        <p>High-end e-commerce concept for luxury office decor. Blends heavy product catalogs smoothly with spacious, premium design layouts.</p>
+                    </div>
+                </a>
+
+                <!-- Visual Identity Kits -->
+                <a href="https://drive.google.com/drive/folders/1NZt4KKmxDCa9s5BbXBALej81YidRFIvf?usp=sharing" target="_blank" class="showcase-link">
+                    <div class="showcase-viewport">
+                        <img src="image/work.png" alt="Commercial Corporate Identity Kits Preview">
+                    </div>
+                    <div class="showcase-meta">
+                        <h4>Corporate Identity Kits <i class="fa-solid fa-arrow-up-right-from-square"></i></h4>
+                        <p>Comprehensive custom vector assets, tailored minimalist typography guidelines, and promotional marketing decks built for cross-functional industries.</p>
                     </div>
                 </a>
 
             </div>
         </section>
-
         <!-- Dock Control Footer -->
         <footer class="footer-terminal">
             <p>Connect</p>
             <div class="dock-bar">
-                <a href="mailto:your-email@gmail.com" class="dock-item" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
-                <a href="#" class="dock-item" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:awasthivinayak111@gmail.com" class="dock-item" title="Gmail"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/vinayak-awasthi-6965b52b8?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="dock-item" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
                 <a href="#" class="dock-item" title="Behance"><i class="fa-brands fa-behance"></i></a>
-                <a href="#" class="dock-item" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.instagram.com/awasthixvinayak?igsh=MW90cnpoamE3YnFs" class="dock-item" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
                 <a href="#" class="dock-item" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="#" class="dock-item" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href=". https://wa.me/918982244668" class="dock-item" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
         </footer>
 
     </div>
 
 </body>
+
+<script>
+    function switchTab(event, targetPanelId) {
+        // Deactivate all tab selectors
+        const buttons = document.querySelectorAll('.exp-tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // Deactivate all detail cards
+        const panels = document.querySelectorAll('.exp-panel');
+        panels.forEach(panel => panel.classList.remove('active'));
+
+        // Activate the clicked selector
+        event.currentTarget.classList.add('active');
+
+        // Render target data card
+        const targetPanel = document.getElementById(targetPanelId);
+        targetPanel.classList.add('active');
+    }
+
+
+
+
+
+    // Dictionary of ultra-slim copy blocks
+   
+    const skillData = {
+        product: "Leading product decision-making and user experience work that connects business goals with strong design outcomes.",
+        brand: "Creating polished interface systems, refined typography, and brand-forward digital experiences.",
+        growth: "Shaping campaigns and journeys with a strong performance mindset to move audiences and maximize impact.",
+        dev: "Working with engineers to turn visual concepts into robust, responsive production websites.",
+        alignment: "Keeping teams aligned through clear communication, fast decisions, and timely delivery."
+    };
+
+    function showSkill(element, key) {
+        document.querySelectorAll('.skill-nav-item').forEach(item => item.classList.remove('active'));
+        element.classList.add('active');
+        
+        const descText = document.getElementById('skill-desc');
+        descText.style.opacity = 0;
+        descText.style.transform = "translateY(2px)";
+        
+        setTimeout(() => {
+            descText.innerText = skillData[key];
+            descText.style.opacity = 1;
+            descText.style.transform = "translateY(0)";
+        }, 100);
+    }
+
+</script>
+
 </html>
